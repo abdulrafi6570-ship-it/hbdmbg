@@ -202,14 +202,6 @@ export default function VoiceApp() {
               <VNBubble key={clip.meta.id} clip={clip} index={i} />
             ))}
 
-            {/* Bottom decoration */}
-            <motion.div
-              className="flex items-center justify-center gap-3 mt-4 pb-4"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
-            >
-              <img src={`${BASE}chars/btn-name.jpg`} alt="seonghyeon" className="h-8 object-contain"
-                style={{ mixBlendMode: "multiply", imageRendering: "pixelated" }} />
-            </motion.div>
           </div>
         )}
       </div>
