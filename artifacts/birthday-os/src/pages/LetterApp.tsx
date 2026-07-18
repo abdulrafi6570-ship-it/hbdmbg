@@ -41,27 +41,39 @@ export default function LetterApp() {
       <div className="flex-1 flex items-start justify-center p-6 relative z-10">
         <AnimatePresence mode="wait">
           {!isOpen ? (
-            <motion.div
-              key="envelope"
-              className="w-full max-w-md aspect-[4/3] bg-[#EAE2D6] rounded-2xl shadow-2xl relative cursor-pointer flex items-center justify-center border border-[#d4c9b9] mt-8"
-              onClick={() => setIsOpen(true)}
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0, y: 80 }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <div className="absolute inset-0 overflow-hidden rounded-2xl">
-                <div
-                  className="absolute top-0 left-0 right-0 h-1/2 bg-[#F5F0E6] border-b border-[#d4c9b9]"
-                  style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
-                />
-              </div>
-              <div className="z-10 w-16 h-16 bg-[#D45A8F] rounded-full flex items-center justify-center shadow-lg">
-                <span className="text-white text-2xl">♡</span>
-              </div>
-              <p className="absolute bottom-6 text-[#8c8273] font-serif italic text-sm">Ketuk untuk membuka</p>
-            </motion.div>
+            <div className="relative flex flex-col items-center gap-4 mt-4 w-full max-w-md">
+              {/* Bear peeking over envelope */}
+              <motion.img
+                src={`${import.meta.env.BASE_URL}deco/bear-letter.jpg`}
+                alt=""
+                className="w-48 object-contain select-none pointer-events-none"
+                style={{ mixBlendMode: "multiply" }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+              />
+              <motion.div
+                key="envelope"
+                className="w-full aspect-[4/3] bg-[#EAE2D6] rounded-2xl shadow-2xl relative cursor-pointer flex items-center justify-center border border-[#d4c9b9]"
+                onClick={() => setIsOpen(true)}
+                initial={{ y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ scale: 0.9, opacity: 0, y: 80 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <div className="absolute inset-0 overflow-hidden rounded-2xl">
+                  <div
+                    className="absolute top-0 left-0 right-0 h-1/2 bg-[#F5F0E6] border-b border-[#d4c9b9]"
+                    style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
+                  />
+                </div>
+                <div className="z-10 w-16 h-16 bg-[#D45A8F] rounded-full flex items-center justify-center shadow-lg">
+                  <span className="text-white text-2xl">♡</span>
+                </div>
+                <p className="absolute bottom-6 text-[#8c8273] font-serif italic text-sm">Ketuk untuk membuka</p>
+              </motion.div>
+            </div>
           ) : (
             <motion.div
               key="opened"

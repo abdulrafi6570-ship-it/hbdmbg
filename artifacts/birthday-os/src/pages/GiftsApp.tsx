@@ -16,30 +16,42 @@ export default function GiftsApp() {
   const { content } = useAdmin();
   const [openedGifts, setOpenedGifts] = useState<number[]>([]);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const BASE = import.meta.env.BASE_URL;
 
   const handleOpenGift = (idx: number, event: React.MouseEvent) => {
     if (openedGifts.includes(idx)) return;
     if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-
     const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
     const x = (rect.left + rect.width / 2) / window.innerWidth;
     const y = (rect.top + rect.height / 2) / window.innerHeight;
-
     confetti({ particleCount: 100, spread: 70, origin: { x, y }, colors: ["#FFB6D9", "#E8F4FF", "#ffffff", "#D8B4E2"] });
     setOpenedGifts(prev => [...prev, idx]);
     setActiveIdx(idx);
   };
 
   return (
-    <div className="w-full min-h-[calc(100vh-6rem)] relative pb-16">
-      <div className="p-6">
-        <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
-          Hadiah
-        </h1>
-        <p className="text-foreground/50 text-sm mt-1">Ketuk setiap hadiah untuk membukanya 🎁</p>
+    <div className="w-full min-h-[calc(100vh-6rem)] relative pb-6">
+      {/* Background decoration */}
+      <div className="absolute top-0 right-0 w-48 h-48 bg-[#FFB6D9]/15 rounded-full blur-[60px] pointer-events-none" />
+
+      <div className="px-5 pt-5 pb-2 relative z-10 flex items-start justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
+            Hadiah
+          </h1>
+          <p className="text-foreground/50 text-sm mt-1">Ketuk setiap hadiah untuk membukanya 🎁</p>
+        </div>
+        {/* Teddy bear decoration */}
+        <motion.img
+          src={`${BASE}deco/teddy.jpg`} alt=""
+          className="w-16 h-16 object-contain select-none"
+          style={{ mixBlendMode: "multiply" }}
+          animate={{ y: [0, -4, 0], rotate: [0, 3, 0] }}
+          transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
+        />
       </div>
 
-      <div className="flex flex-wrap justify-center gap-14 md:gap-16 max-w-4xl mx-auto px-4 mt-8">
+      <div className="flex flex-wrap justify-center gap-14 md:gap-16 max-w-4xl mx-auto px-4 mt-8 relative z-10">
         {giftColors.map((g, i) => {
           const isOpened = openedGifts.includes(i);
           return (
@@ -66,44 +78,48 @@ export default function GiftsApp() {
         })}
       </div>
 
+      {/* Tulip decoration */}
+      <motion.div
+        className="flex justify-center mt-16 gap-3 relative z-10"
+        initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+      >
+        <img src={`${BASE}deco/tulips.jpg`} alt="" className="w-28 object-contain" style={{ mixBlendMode: "multiply" }} />
+        <img src={`${BASE}deco/tulips2.jpg`} alt="" className="w-28 object-contain" style={{ mixBlendMode: "multiply" }} />
+      </motion.div>
+
       <AnimatePresence>
         {activeIdx !== null && (
           <motion.div
             className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-white/60 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setActiveIdx(null)}
           >
             <motion.div
               className="glass-white max-w-sm w-full rounded-3xl p-8 flex flex-col items-center gap-5 text-center border border-[#FFB6D9]/40 shadow-2xl relative"
-              initial={{ scale: 0.8, y: 30 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.8, y: 30 }}
+              initial={{ scale: 0.8, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.8, y: 30 }}
               transition={{ type: "spring", damping: 22, stiffness: 300 }}
               onClick={e => e.stopPropagation()}
             >
-              <button
-                className="absolute top-4 right-4 p-2 rounded-full hover:bg-[#FFB6D9]/20 transition-colors cursor-pointer"
-                onClick={() => setActiveIdx(null)}
-              >
+              <button className="absolute top-4 right-4 p-2 rounded-full hover:bg-[#FFB6D9]/20 transition-colors cursor-pointer" onClick={() => setActiveIdx(null)}>
                 <X className="w-4 h-4 text-foreground/50" />
               </button>
-              <div className="text-5xl">🎁</div>
+
+              {/* Face sticker in gift reveal */}
+              <motion.img
+                src={`${BASE}chars/face-pink.jpg`} alt=""
+                className="w-20 h-20 rounded-full object-cover object-top border-4 border-white shadow-xl"
+                style={{ boxShadow: "0 0 0 4px #FFB6D9" }}
+                initial={{ scale: 0, rotate: -15 }} animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", damping: 15, delay: 0.1 }}
+              />
               <p className="text-foreground/80 text-base leading-relaxed font-serif italic">
                 {content.giftTexts[activeIdx] ?? "Hadiah untukmu! 🌸"}
               </p>
               {activeIdx === 0 && (
-                <img
-                  src={`${import.meta.env.BASE_URL}images/flowers.png`}
-                  alt="Bunga"
-                  className="w-40 h-40 object-cover rounded-xl shadow-md border border-[#FFB6D9]/30"
-                />
+                <img src={`${BASE}deco/tulips.jpg`} alt="Bunga" className="w-32 h-32 object-contain" style={{ mixBlendMode: "multiply" }} />
               )}
-              <button
-                onClick={() => setActiveIdx(null)}
-                className="mt-2 px-6 py-2 bg-[#FFB6D9] hover:bg-[#D45A8F] text-white rounded-full text-sm font-semibold transition-colors cursor-pointer shadow"
-              >
+              <button onClick={() => setActiveIdx(null)}
+                className="mt-2 px-6 py-2 bg-[#FFB6D9] hover:bg-[#D45A8F] text-white rounded-full text-sm font-semibold transition-colors cursor-pointer shadow">
                 Terima Kasih! ♡
               </button>
             </motion.div>

@@ -44,23 +44,25 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
       >
         <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#FFB6D9]/15 blur-[50px] pointer-events-none" />
 
-        {/* Floating stickers */}
+        {/* Face sticker yellow — top left */}
         <motion.img
-          src={`${BASE}stickers/love.png`} alt=""
-          className="absolute -top-5 -left-3 w-16 select-none pointer-events-none z-10 drop-shadow-md"
-          animate={{ rotate: [-4, 2, -4], y: [0, -3, 0] }}
+          src={`${BASE}chars/face-yellow.jpg`} alt=""
+          className="absolute -top-6 -left-4 w-16 h-16 rounded-full object-cover select-none pointer-events-none z-20 shadow-lg border-2 border-white"
+          style={{ boxShadow: "0 0 0 3px #FFE566, 0 4px 12px rgba(0,0,0,0.15)" }}
+          animate={{ rotate: [-6, 0, -6], y: [0, -4, 0] }}
           transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
         />
+        {/* Face sticker blue — top right */}
         <motion.img
-          src={`${BASE}stickers/hearts.png`} alt=""
-          className="absolute -top-4 right-2 w-14 select-none pointer-events-none z-10 drop-shadow-md"
-          animate={{ rotate: [3, -2, 3], y: [0, -4, 0] }}
+          src={`${BASE}chars/face-blue.jpg`} alt=""
+          className="absolute -top-5 right-3 w-14 h-14 rounded-full object-cover select-none pointer-events-none z-20 shadow-lg border-2 border-white"
+          style={{ boxShadow: "0 0 0 3px #4A90E2, 0 4px 12px rgba(0,0,0,0.15)" }}
+          animate={{ rotate: [5, -2, 5], y: [0, -3, 0] }}
           transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 0.8 }}
         />
 
         {/* Portrait with TARGET frame */}
         <div className="relative w-28 h-28 sm:w-36 sm:h-36 flex-shrink-0">
-          {/* TARGET frame overlay */}
           <img src={`${BASE}stickers/target.png`} alt="" className="absolute inset-0 w-full h-full object-contain z-10 pointer-events-none select-none" />
           <motion.div
             className="w-full h-full rounded-2xl overflow-hidden border-4 border-white shadow-xl"
@@ -82,6 +84,13 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
               }}>
               Selamat<br />Ulang Tahun!
             </h1>
+            {/* seonghyeon button */}
+            <motion.img
+              src={`${BASE}chars/btn-name.jpg`} alt="seonghyeon"
+              className="h-8 object-contain mt-2 mx-auto sm:mx-0 select-none"
+              style={{ mixBlendMode: "multiply", imageRendering: "pixelated" }}
+              initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}
+            />
             <p className="text-foreground/55 mt-2 text-sm leading-relaxed">
               Semua ini dibuat spesial untukmu. Jelajahi setiap bagiannya. 🌸
             </p>
@@ -123,6 +132,51 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
           </motion.div>
         ))}
       </div>
+
+      {/* Bottom decorative strip: retro poster + cat */}
+      <motion.div
+        className="relative flex items-end justify-between gap-3 mt-1 overflow-visible"
+        initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+      >
+        {/* Retro poster card */}
+        <motion.div
+          className="glass-white rounded-2xl overflow-hidden border border-[#FFB6D9]/30 shadow-xl flex-1 max-w-[54%]"
+          animate={{ rotate: [-1.5, 0.5, -1.5] }}
+          transition={{ repeat: Infinity, duration: 7, ease: "easeInOut" }}
+        >
+          <img src={`${BASE}chars/poster.jpg`} alt="poster" className="w-full h-auto object-cover" />
+          <div className="px-3 py-2 bg-white/80">
+            <p className="text-[10px] font-mono text-[#D45A8F] font-bold tracking-wider">✦ LEVI'S DAY ✦</p>
+          </div>
+        </motion.div>
+
+        {/* Cat with tulips — right side */}
+        <div className="flex flex-col items-center gap-1 flex-1">
+          <motion.img
+            src={`${BASE}deco/cat-tulips.jpg`} alt="cat"
+            className="w-full max-w-[140px] object-contain select-none drop-shadow-lg"
+            style={{ mixBlendMode: "multiply" }}
+            animate={{ y: [0, -6, 0] }}
+            transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut", delay: 0.5 }}
+          />
+          <p className="text-[10px] text-foreground/40 font-medium">untuk kamu 🌷</p>
+        </div>
+      </motion.div>
+
+      {/* Voice note CTA */}
+      <motion.button
+        onClick={() => onNavigate("voice")}
+        className="w-full glass-white rounded-2xl border border-[#FFB6D9]/30 shadow-sm overflow-hidden flex items-center gap-3 p-3 hover:shadow-md transition-shadow cursor-pointer"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}
+        whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}
+      >
+        <img src={`${BASE}deco/vn-wave.jpg`} alt="vn" className="h-12 w-auto object-contain rounded-xl flex-shrink-0" style={{ mixBlendMode: "multiply" }} />
+        <div className="text-left">
+          <p className="text-sm font-bold text-foreground">Voice Note Untukmu</p>
+          <p className="text-xs text-foreground/50">Ada pesan yang direkam khusus 🎤</p>
+        </div>
+        <span className="ml-auto text-[#D45A8F] font-bold text-sm flex-shrink-0">Dengar →</span>
+      </motion.button>
     </div>
   );
 }

@@ -1,9 +1,10 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Lock, Unlock, Save, RotateCcw, Upload, Plus, Trash2, Music } from "lucide-react";
+import { X, Lock, Unlock, Save, RotateCcw, Upload, Plus, Trash2, Music, Mic, Play, Pause } from "lucide-react";
 import { useAdmin, MemoryCard } from "@/contexts/AdminContext";
 import { compressImage } from "@/utils/compressImage";
 import { saveAudioToIDB } from "@/lib/audioStorage";
+import { saveVN, loadAllVNs, deleteVN, VNMeta } from "@/lib/vnStorage";
 
 const ADMIN_PASSWORD = "0808";
 
@@ -16,6 +17,7 @@ const sections = [
   { id: "surat",    label: "📝 Surat" },
   { id: "alasan",   label: "💯 Alasan" },
   { id: "lagu",     label: "🎵 Lagu" },
+  { id: "suara",    label: "🎤 Suara" },
   { id: "lilin",    label: "🎂 Lilin" },
   { id: "bintang",  label: "🌌 Bintang" },
   { id: "hadiah",   label: "🎁 Hadiah" },
@@ -49,6 +51,8 @@ function ImgUpload({ label, current, defaultSrc, onUpload, small }: {
   );
 }
 
+interface VNClipAdmin { meta: VNMeta; url: string }
+
 export default function AdminPanel({ onClose }: { onClose: () => void }) {
   const { content, isAdmin, setAdmin, updateContent, updateImages, setAudioObjectUrl, resetContent } = useAdmin();
   const [password, setPassword]     = useState("");
@@ -56,6 +60,18 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
   const [activeSection, setActiveSection] = useState("judul");
   const [saved, setSaved]           = useState(false);
   const [audioLoading, setAudioLoading] = useState(false);
+
+  // VN state
+  const [vnClips, setVnClips] = useState<VNClipAdmin[]>([]);
+  const [vnLoading, setVnLoading] = useState(false);
+  const [vnLabel, setVnLabel] = useState("");
+  const [playingVnId, setPlayingVnId] = useState<string | null>(null);
+  const vnInputRef = useRef<HTMLInputElement>(null);
+  const vnAudioRefs = useRef<Record<string, HTMLAudioElement>>({});
+
+  useEffect(() => {
+    if (isAdmin) loadAllVNs().then(setVnClips);
+  }, [isAdmin]);
 
   // Text drafts
   const [siteTitle, setSiteTitle]             = useState(content.siteTitle);
@@ -87,13 +103,54 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
     const file = e.target.files?.[0]; if (!file) return;
     setAudioLoading(true);
     try {
-      // Save to IndexedDB — persists across refreshes
       const url = await saveAudioToIDB(file);
       setAudioObjectUrl(url, file.name);
     } catch {
       alert("Gagal memuat audio.");
     } finally {
       setAudioLoading(false);
+    }
+  };
+
+  const handleVNUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]; if (!file) return;
+    setVnLoading(true);
+    try {
+      const label = vnLabel.trim() || `VN ${vnClips.length + 1}`;
+      const { meta, url } = await saveVN(file, label);
+      setVnClips(prev => [...prev, { meta, url }]);
+      setVnLabel("");
+    } catch {
+      alert("Gagal upload voice note.");
+    } finally {
+      setVnLoading(false);
+      if (vnInputRef.current) vnInputRef.current.value = "";
+    }
+  };
+
+  const handleDeleteVN = async (id: string) => {
+    await deleteVN(id);
+    const a = vnAudioRefs.current[id];
+    if (a) { a.pause(); delete vnAudioRefs.current[id]; }
+    if (playingVnId === id) setPlayingVnId(null);
+    setVnClips(prev => prev.filter(c => c.meta.id !== id));
+  };
+
+  const toggleVNPlay = (clip: VNClipAdmin) => {
+    const id = clip.meta.id;
+    if (!vnAudioRefs.current[id]) {
+      const a = new Audio(clip.url);
+      a.onended = () => setPlayingVnId(null);
+      vnAudioRefs.current[id] = a;
+    }
+    if (playingVnId === id) {
+      vnAudioRefs.current[id].pause();
+      setPlayingVnId(null);
+    } else {
+      Object.entries(vnAudioRefs.current).forEach(([k, a]) => { if (k !== id) a.pause(); });
+      setPlayingVnId(null);
+      vnAudioRefs.current[id].play();
+      setPlayingVnId(id);
     }
   };
 
@@ -338,6 +395,72 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                           className="px-3 py-2.5 rounded-xl border border-[#FFB6D9]/40 focus:border-[#FFB6D9] outline-none text-sm bg-white/80 text-foreground font-medium" />
                       </div>
                     ))}
+                  </>}
+
+                  {/* ── SUARA / VN ── */}
+                  {activeSection === "suara" && <>
+                    <h3 className="text-base font-bold text-foreground">Voice Note (VN)</h3>
+                    <p className="text-xs text-foreground/55 font-medium">
+                      Upload rekaman suara khusus. Setiap VN bisa diberi nama dan dimainkan oleh penerima satu per satu.
+                    </p>
+
+                    {/* Upload form */}
+                    <div className="p-4 rounded-xl border-2 border-dashed border-[#FFB6D9]/40 bg-[#FFF8FC] flex flex-col gap-2">
+                      <div className="flex items-center gap-2 mb-1">
+                        <Mic className="w-4 h-4 text-[#D45A8F]" />
+                        <span className="text-sm font-bold text-[#D45A8F]">Upload Voice Note Baru</span>
+                      </div>
+                      <input
+                        value={vnLabel}
+                        onChange={e => setVnLabel(e.target.value)}
+                        placeholder='Nama VN, misal: "Selamat Ultah ♡"'
+                        className="px-3 py-2 rounded-lg border border-[#FFB6D9]/40 focus:border-[#FFB6D9] outline-none text-sm bg-white/80 text-foreground font-medium"
+                      />
+                      <p className="text-xs text-foreground/45">Pilih file audio (MP3, WAV, M4A, dll)</p>
+                      <input ref={vnInputRef} type="file" accept="audio/*,video/*" className="hidden" onChange={handleVNUpload} />
+                      <button
+                        onClick={() => vnInputRef.current?.click()}
+                        disabled={vnLoading}
+                        className="self-start flex items-center gap-2 px-4 py-2 bg-[#FFB6D9] hover:bg-[#D45A8F] text-white text-sm font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        <Upload className="w-3.5 h-3.5" />{vnLoading ? "Menyimpan..." : "Pilih File Audio"}
+                      </button>
+                    </div>
+
+                    {/* Existing VNs */}
+                    {vnClips.length === 0 ? (
+                      <p className="text-xs text-foreground/40 text-center py-4">Belum ada voice note. Upload di atas.</p>
+                    ) : (
+                      <div className="flex flex-col gap-2">
+                        <p className="text-xs font-semibold text-foreground/60">{vnClips.length} voice note tersimpan:</p>
+                        {vnClips.map((clip, i) => (
+                          <div key={clip.meta.id} className="flex items-center gap-2 p-3 rounded-xl border border-[#FFB6D9]/25 bg-white/70">
+                            <div className="w-8 h-8 rounded-full bg-[#FFB6D9]/20 flex items-center justify-center flex-shrink-0 border border-[#FFB6D9]/30">
+                              <span className="text-sm">🎤</span>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm font-semibold text-foreground truncate">{clip.meta.label || `VN ${i + 1}`}</p>
+                              <p className="text-xs text-foreground/40 truncate">{clip.meta.fileName}</p>
+                            </div>
+                            {/* Play/pause */}
+                            <button
+                              onClick={() => toggleVNPlay(clip)}
+                              className="p-2 rounded-full bg-[#FFB6D9]/20 hover:bg-[#FFB6D9]/40 transition-colors cursor-pointer flex-shrink-0"
+                            >
+                              {playingVnId === clip.meta.id
+                                ? <Pause className="w-3.5 h-3.5 text-[#D45A8F]" />
+                                : <Play className="w-3.5 h-3.5 text-[#D45A8F] fill-[#D45A8F]" />}
+                            </button>
+                            <button
+                              onClick={() => { if (confirm(`Hapus "${clip.meta.label}"?`)) handleDeleteVN(clip.meta.id); }}
+                              className="p-2 text-foreground/30 hover:text-red-400 cursor-pointer rounded-lg hover:bg-red-50 transition-colors flex-shrink-0"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </>}
 
                   {/* ── LILIN ── */}

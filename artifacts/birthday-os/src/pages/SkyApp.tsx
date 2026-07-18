@@ -30,6 +30,14 @@ export default function SkyApp() {
   return (
     <div className="w-full min-h-[calc(100vh-6rem)] bg-[#020205] rounded-3xl overflow-hidden relative shadow-2xl pb-16">
       <div className="absolute bottom-0 inset-x-0 h-[40vh] bg-gradient-to-t from-[#FFB6D9]/8 via-[#E8F4FF]/4 to-transparent blur-3xl pointer-events-none" />
+      {/* Pink moon */}
+      <motion.img
+        src={`${import.meta.env.BASE_URL}deco/moon-pink.jpg`} alt=""
+        className="absolute top-6 right-6 w-20 h-20 object-contain select-none pointer-events-none opacity-60"
+        style={{ mixBlendMode: "screen" }}
+        animate={{ scale: [1, 1.04, 1], opacity: [0.55, 0.7, 0.55] }}
+        transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+      />
 
       {/* Stars */}
       <div className="absolute inset-0">
