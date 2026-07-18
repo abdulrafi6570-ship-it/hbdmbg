@@ -28,13 +28,26 @@ export default function BirthdayCakeApp({ onFinale }: { onFinale: () => void }) 
     }, 1000);
   };
 
+  const BASE = import.meta.env.BASE_URL;
+
   return (
     <div className="w-full min-h-[calc(100vh-6rem)] relative flex flex-col items-center justify-center overflow-hidden pb-16">
       <Balloons ref={balloonsRef as any} type="default" />
 
-      <div className="relative z-10 flex flex-col items-center gap-10 w-full max-w-lg px-6 glass-white py-14 rounded-3xl border border-[#FFB6D9]/50 shadow-2xl">
+      {/* Party hat — top left floating */}
+      <motion.img src={`${BASE}deco/party-hat.png`} alt="" className="absolute top-2 left-4 w-16 object-contain select-none pointer-events-none z-20"
+        animate={{ rotate: [-8, 4, -8], y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />
+      {/* Seonghyeon cooking mama — top right */}
+      <motion.img src={`${BASE}chars/chef-seon.jpg`} alt="seonghyeon" className="absolute top-2 right-2 w-20 object-contain select-none pointer-events-none z-20 rounded-xl shadow-md"
+        animate={{ rotate: [3, -2, 3] }} transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }} />
+
+      <div className="relative z-10 flex flex-col items-center gap-6 w-full max-w-lg px-6 glass-white py-10 rounded-3xl border border-[#FFB6D9]/50 shadow-2xl">
+        {/* "16" candle illustration */}
+        <motion.img src={`${BASE}deco/candle-16.png`} alt="16" className="w-40 object-contain select-none"
+          animate={{ scale: [1, 1.03, 1] }} transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }} />
+
         <motion.div
-          className="relative w-72 h-72 mx-auto"
+          className="relative w-64 h-64 mx-auto"
           animate={candlesBlown ? { y: 20 } : {}}
           transition={{ type: "spring" }}
         >
@@ -94,6 +107,14 @@ export default function BirthdayCakeApp({ onFinale }: { onFinale: () => void }) 
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Pink birthday cake + denim board */}
+        <div className="flex items-end gap-3 justify-center pt-2">
+          <motion.img src={`${BASE}deco/cake-pink.png`} alt="" className="w-20 object-contain select-none"
+            animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }} />
+          <motion.img src={`${BASE}deco/denim-board.png`} alt="" className="w-24 object-contain select-none"
+            animate={{ rotate: [-2, 2, -2] }} transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }} />
+        </div>
       </div>
     </div>
   );

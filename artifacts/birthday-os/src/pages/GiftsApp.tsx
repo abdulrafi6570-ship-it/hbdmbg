@@ -77,13 +77,17 @@ export default function GiftsApp() {
         })}
       </div>
 
-      {/* Tulip decoration */}
+      {/* Balloon + tulip decoration */}
       <motion.div
-        className="flex justify-center mt-16 gap-3 relative z-10"
+        className="flex justify-center mt-12 gap-3 relative z-10 items-end"
         initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
       >
-        <img src={`${BASE}deco/tulips.png`} alt="" className="w-28 object-contain" />
-        <img src={`${BASE}deco/tulips2.png`} alt="" className="w-28 object-contain" />
+        <motion.img src={`${BASE}deco/balloon-pink.png`} alt="" className="w-16 object-contain select-none"
+          animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }} />
+        <img src={`${BASE}deco/tulips.png`} alt="" className="w-24 object-contain" />
+        <img src={`${BASE}deco/tulips2.png`} alt="" className="w-24 object-contain" />
+        <motion.img src={`${BASE}deco/balloon-bear.png`} alt="" className="w-20 object-contain select-none"
+          animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", delay: 0.7 }} />
       </motion.div>
 
       <AnimatePresence>

@@ -37,6 +37,13 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
     <div className="flex flex-col gap-4 w-full relative">
       <Balloons ref={balloonsRef as any} type="default" />
 
+      {/* Bunting garland banner */}
+      <motion.img
+        src={`${BASE}deco/bunting.png`} alt=""
+        className="w-full object-contain select-none pointer-events-none -mb-2"
+        initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+      />
+
       {/* Hero */}
       <motion.div
         className="glass-white rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5 border border-[#FFB6D9]/30 shadow-xl overflow-visible relative"
@@ -59,6 +66,13 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
           style={{ boxShadow: "0 0 0 3px #4A90E2, 0 4px 12px rgba(0,0,0,0.15)" }}
           animate={{ rotate: [5, -2, 5], y: [0, -3, 0] }}
           transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 0.8 }}
+        />
+        {/* Calendar sticker Aug 18 */}
+        <motion.img
+          src={`${BASE}deco/calendar-818.png`} alt=""
+          className="absolute -bottom-6 -left-3 w-20 object-contain select-none pointer-events-none z-20"
+          animate={{ rotate: [-4, 2, -4], y: [0, -3, 0] }}
+          transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
         />
 
         {/* Portrait with TARGET frame */}
@@ -133,6 +147,14 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
         ))}
       </div>
 
+      {/* HAPPY BIRTHDAY! text sticker */}
+      <motion.img
+        src={`${BASE}deco/hbd-text.png`} alt=""
+        className="w-full max-w-xs mx-auto object-contain select-none pointer-events-none -my-1"
+        initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, type: "spring" }}
+        style={{ filter: "drop-shadow(0 4px 12px rgba(212,90,143,0.2))" }}
+      />
+
       {/* Bottom decorative strip: retro poster + cat */}
       <motion.div
         className="relative flex items-end justify-between gap-3 mt-1 overflow-visible"
@@ -160,6 +182,19 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
           />
           <p className="text-[10px] text-foreground/40 font-medium">untuk kamu 🌷</p>
         </div>
+      </motion.div>
+
+      {/* Year 2026 + bear balloons strip */}
+      <motion.div
+        className="flex items-center justify-center gap-4 -my-1"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
+      >
+        <motion.img src={`${BASE}deco/balloon-bear.png`} alt="" className="w-20 object-contain select-none pointer-events-none"
+          animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }} />
+        <motion.img src={`${BASE}deco/year-2026.png`} alt="2026" className="w-28 object-contain select-none pointer-events-none"
+          animate={{ rotate: [-1, 1, -1] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />
+        <motion.img src={`${BASE}deco/balloon-pink.png`} alt="" className="w-14 object-contain select-none pointer-events-none"
+          animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", delay: 0.5 }} />
       </motion.div>
 
       {/* Voice note CTA */}

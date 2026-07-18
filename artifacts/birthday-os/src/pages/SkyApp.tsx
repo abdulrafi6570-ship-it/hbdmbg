@@ -30,6 +30,12 @@ export default function SkyApp() {
   return (
     <div className="w-full min-h-[calc(100vh-6rem)] bg-[#020205] rounded-3xl overflow-hidden relative shadow-2xl pb-16">
       <div className="absolute bottom-0 inset-x-0 h-[40vh] bg-gradient-to-t from-[#FFB6D9]/8 via-[#E8F4FF]/4 to-transparent blur-3xl pointer-events-none" />
+      {/* Pink clouds + hot air balloons — top banner */}
+      <motion.img
+        src={`${import.meta.env.BASE_URL}deco/clouds-balloon.png`} alt=""
+        className="absolute top-0 inset-x-0 w-full object-contain select-none pointer-events-none opacity-30"
+        initial={{ opacity: 0, y: -10 }} animate={{ opacity: 0.3, y: 0 }} transition={{ duration: 1 }}
+      />
       {/* Pink moon */}
       <motion.img
         src={`${import.meta.env.BASE_URL}deco/moon-pink.png`} alt=""

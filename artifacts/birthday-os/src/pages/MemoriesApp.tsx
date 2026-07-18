@@ -37,7 +37,13 @@ export default function MemoriesApp() {
 
   return (
     <div className="w-full pb-4">
-      <div className="py-4">
+      <div className="py-4 relative">
+        <motion.img
+          src={`${BASE}deco/denim-board.png`} alt=""
+          className="absolute -right-2 top-0 w-28 object-contain select-none pointer-events-none"
+          initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}
+          style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.1))" }}
+        />
         <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
           Kenangan Kita
         </h1>
