@@ -43,9 +43,8 @@ export default function GiftsApp() {
         </div>
         {/* Teddy bear decoration */}
         <motion.img
-          src={`${BASE}deco/teddy.jpg`} alt=""
+          src={`${BASE}deco/teddy.png`} alt=""
           className="w-16 h-16 object-contain select-none"
-          style={{ mixBlendMode: "multiply" }}
           animate={{ y: [0, -4, 0], rotate: [0, 3, 0] }}
           transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
         />
@@ -83,8 +82,8 @@ export default function GiftsApp() {
         className="flex justify-center mt-16 gap-3 relative z-10"
         initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
       >
-        <img src={`${BASE}deco/tulips.jpg`} alt="" className="w-28 object-contain" style={{ mixBlendMode: "multiply" }} />
-        <img src={`${BASE}deco/tulips2.jpg`} alt="" className="w-28 object-contain" style={{ mixBlendMode: "multiply" }} />
+        <img src={`${BASE}deco/tulips.png`} alt="" className="w-28 object-contain" />
+        <img src={`${BASE}deco/tulips2.png`} alt="" className="w-28 object-contain" />
       </motion.div>
 
       <AnimatePresence>
@@ -116,7 +115,7 @@ export default function GiftsApp() {
                 {content.giftTexts[activeIdx] ?? "Hadiah untukmu! 🌸"}
               </p>
               {activeIdx === 0 && (
-                <img src={`${BASE}deco/tulips.jpg`} alt="Bunga" className="w-32 h-32 object-contain" style={{ mixBlendMode: "multiply" }} />
+                <img src={`${BASE}deco/tulips.png`} alt="Bunga" className="w-32 h-32 object-contain" />
               )}
               <button onClick={() => setActiveIdx(null)}
                 className="mt-2 px-6 py-2 bg-[#FFB6D9] hover:bg-[#D45A8F] text-white rounded-full text-sm font-semibold transition-colors cursor-pointer shadow">

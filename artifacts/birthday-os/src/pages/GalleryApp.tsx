@@ -27,9 +27,8 @@ export default function GalleryApp() {
         </div>
         {/* Camera sticker */}
         <motion.img
-          src={`${BASE}deco/camera.jpg`} alt=""
+          src={`${BASE}deco/camera.png`} alt=""
           className="w-20 object-contain select-none"
-          style={{ mixBlendMode: "multiply" }}
           animate={{ rotate: [-4, 3, -4] }}
           transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
         />
@@ -37,18 +36,16 @@ export default function GalleryApp() {
 
       {/* Cat sticker — floating */}
       <motion.img
-        src={`${BASE}deco/cat-cam.jpg`} alt=""
+        src={`${BASE}deco/cat-cam.png`} alt=""
         className="absolute top-20 right-2 w-20 select-none pointer-events-none z-20"
-        style={{ mixBlendMode: "multiply" }}
         animate={{ y: [0, -5, 0], rotate: [0, 2, 0] }}
         transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
       />
 
       {/* Photo strip decoration */}
       <motion.img
-        src={`${BASE}deco/photostrip.jpg`} alt=""
+        src={`${BASE}deco/photostrip.png`} alt=""
         className="absolute bottom-24 right-2 w-16 object-contain select-none pointer-events-none z-10 opacity-70"
-        style={{ mixBlendMode: "multiply" }}
         animate={{ rotate: [3, -1, 3] }}
         transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
       />
@@ -125,7 +122,7 @@ export default function GalleryApp() {
                 )}
               </div>
               <div className="absolute -bottom-2 -right-2 pointer-events-none">
-                <img src={`${import.meta.env.BASE_URL}deco/cat-cam.jpg`} alt="" className="w-14 object-contain" style={{ mixBlendMode: "multiply" }} />
+                <img src={`${import.meta.env.BASE_URL}deco/cat-cam.png`} alt="" className="w-14 object-contain" />
               </div>
             </motion.div>
           </motion.div>

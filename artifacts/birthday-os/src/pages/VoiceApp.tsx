@@ -60,7 +60,7 @@ function VNBubble({ clip, index }: { clip: VNClip; index: number }) {
             <p className="text-sm font-bold text-foreground">{clip.meta.label || `VN #${index + 1}`}</p>
             <p className="text-xs text-foreground/45">Ketuk untuk mendengarkan</p>
           </div>
-          <img src={`${BASE}deco/vn-wave.jpg`} alt="" className="h-8 w-auto object-contain opacity-70 flex-shrink-0" style={{ mixBlendMode: "multiply" }} />
+          <img src={`${BASE}deco/vn-wave.png`} alt="" className="h-8 w-auto object-contain opacity-70 flex-shrink-0" />
         </motion.button>
       ) : (
         /* Player */
@@ -185,7 +185,7 @@ export default function VoiceApp() {
               </div>
 
               <div className="glass-white rounded-2xl p-6 max-w-xs border border-[#FFB6D9]/30 shadow-md">
-                <img src={`${BASE}deco/vn-wave.jpg`} alt="" className="h-10 mx-auto mb-3" style={{ mixBlendMode: "multiply" }} />
+                <img src={`${BASE}deco/vn-wave.png`} alt="" className="h-10 mx-auto mb-3" />
                 <p className="text-base font-bold text-foreground mb-1" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
                   Belum ada pesan
                 </p>

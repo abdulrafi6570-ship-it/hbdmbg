@@ -44,10 +44,9 @@ export default function LetterApp() {
             <div className="relative flex flex-col items-center gap-4 mt-4 w-full max-w-md">
               {/* Bear peeking over envelope */}
               <motion.img
-                src={`${import.meta.env.BASE_URL}deco/bear-letter.jpg`}
+                src={`${import.meta.env.BASE_URL}deco/bear-letter.png`}
                 alt=""
                 className="w-48 object-contain select-none pointer-events-none"
-                style={{ mixBlendMode: "multiply" }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}

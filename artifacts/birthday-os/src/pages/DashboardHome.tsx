@@ -153,9 +153,8 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
         {/* Cat with tulips — right side */}
         <div className="flex flex-col items-center gap-1 flex-1">
           <motion.img
-            src={`${BASE}deco/cat-tulips.jpg`} alt="cat"
+            src={`${BASE}deco/cat-tulips.png`} alt="cat"
             className="w-full max-w-[140px] object-contain select-none drop-shadow-lg"
-            style={{ mixBlendMode: "multiply" }}
             animate={{ y: [0, -6, 0] }}
             transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut", delay: 0.5 }}
           />
@@ -170,7 +169,7 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (section: st
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}
         whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}
       >
-        <img src={`${BASE}deco/vn-wave.jpg`} alt="vn" className="h-12 w-auto object-contain rounded-xl flex-shrink-0" style={{ mixBlendMode: "multiply" }} />
+        <img src={`${BASE}deco/vn-wave.png`} alt="vn" className="h-12 w-auto object-contain rounded-xl flex-shrink-0" />
         <div className="text-left">
           <p className="text-sm font-bold text-foreground">Voice Note Untukmu</p>
           <p className="text-xs text-foreground/50">Ada pesan yang direkam khusus 🎤</p>
