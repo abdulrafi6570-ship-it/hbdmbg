@@ -1,0 +1,115 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
+import { useAdmin } from "@/contexts/AdminContext";
+import confetti from "canvas-confetti";
+
+const giftColors = [
+  { color: "bg-[#FFB6D9]", bow: "bg-white" },
+  { color: "bg-[#E8F4FF]", bow: "bg-[#FFB6D9]" },
+  { color: "bg-[#D8B4E2]", bow: "bg-[#E8F4FF]" },
+  { color: "bg-white",     bow: "bg-[#D8B4E2]" },
+  { color: "bg-[#FFE0B2]", bow: "bg-[#FFB6D9]" },
+];
+
+export default function GiftsApp() {
+  const { content } = useAdmin();
+  const [openedGifts, setOpenedGifts] = useState<number[]>([]);
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+
+  const handleOpenGift = (idx: number, event: React.MouseEvent) => {
+    if (openedGifts.includes(idx)) return;
+    if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = (rect.left + rect.width / 2) / window.innerWidth;
+    const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+    confetti({ particleCount: 100, spread: 70, origin: { x, y }, colors: ["#FFB6D9", "#E8F4FF", "#ffffff", "#D8B4E2"] });
+    setOpenedGifts(prev => [...prev, idx]);
+    setActiveIdx(idx);
+  };
+
+  return (
+    <div className="w-full min-h-[calc(100vh-6rem)] relative pb-16">
+      <div className="p-6">
+        <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
+          Hadiah
+        </h1>
+        <p className="text-foreground/50 text-sm mt-1">Ketuk setiap hadiah untuk membukanya 🎁</p>
+      </div>
+
+      <div className="flex flex-wrap justify-center gap-14 md:gap-16 max-w-4xl mx-auto px-4 mt-8">
+        {giftColors.map((g, i) => {
+          const isOpened = openedGifts.includes(i);
+          return (
+            <motion.div
+              key={i}
+              className="relative cursor-pointer"
+              animate={isOpened ? { scale: 0.88, opacity: 0.45 } : { y: [0, -8, 0] }}
+              transition={isOpened ? {} : { repeat: Infinity, duration: 3, delay: i * 0.4, ease: "easeInOut" }}
+              onClick={e => handleOpenGift(i, e)}
+              whileHover={!isOpened ? { scale: 1.1 } : {}}
+            >
+              <div className={`w-32 h-32 md:w-40 md:h-40 ${g.color} rounded-2xl shadow-2xl relative overflow-hidden border border-[#FFB6D9]/30`}>
+                <div className={`absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 ${g.bow}`} />
+                <div className={`absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 ${g.bow}`} />
+                <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full ${g.bow} shadow-inner`} />
+              </div>
+              {!isOpened && (
+                <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-foreground/50 text-xs font-medium whitespace-nowrap">
+                  Ketuk untuk buka
+                </div>
+              )}
+            </motion.div>
+          );
+        })}
+      </div>
+
+      <AnimatePresence>
+        {activeIdx !== null && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-white/60 backdrop-blur-md"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveIdx(null)}
+          >
+            <motion.div
+              className="glass-white max-w-sm w-full rounded-3xl p-8 flex flex-col items-center gap-5 text-center border border-[#FFB6D9]/40 shadow-2xl relative"
+              initial={{ scale: 0.8, y: 30 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.8, y: 30 }}
+              transition={{ type: "spring", damping: 22, stiffness: 300 }}
+              onClick={e => e.stopPropagation()}
+            >
+              <button
+                className="absolute top-4 right-4 p-2 rounded-full hover:bg-[#FFB6D9]/20 transition-colors cursor-pointer"
+                onClick={() => setActiveIdx(null)}
+              >
+                <X className="w-4 h-4 text-foreground/50" />
+              </button>
+              <div className="text-5xl">🎁</div>
+              <p className="text-foreground/80 text-base leading-relaxed font-serif italic">
+                {content.giftTexts[activeIdx] ?? "Hadiah untukmu! 🌸"}
+              </p>
+              {activeIdx === 0 && (
+                <img
+                  src={`${import.meta.env.BASE_URL}images/flowers.png`}
+                  alt="Bunga"
+                  className="w-40 h-40 object-cover rounded-xl shadow-md border border-[#FFB6D9]/30"
+                />
+              )}
+              <button
+                onClick={() => setActiveIdx(null)}
+                className="mt-2 px-6 py-2 bg-[#FFB6D9] hover:bg-[#D45A8F] text-white rounded-full text-sm font-semibold transition-colors cursor-pointer shadow"
+              >
+                Terima Kasih! ♡
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
