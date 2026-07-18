@@ -47,31 +47,36 @@ function AppInner() {
       </AnimatePresence>
 
       {bootState === "unlocked" && (
-        <div className="min-h-screen w-full relative">
-          <main className="min-h-screen pt-4 pb-20 px-3 sm:px-6 max-w-7xl mx-auto w-full">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentSection}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-                className="w-full h-full"
-              >
-                {currentSection === "home"     && <DashboardHome onNavigate={handleNavigate} />}
-                {currentSection === "gallery"  && <GalleryApp />}
-                {currentSection === "letter"   && <LetterApp />}
-                {currentSection === "music"    && <MusicApp />}
-                {currentSection === "memories" && <MemoriesApp />}
-                {currentSection === "sky"      && <SkyApp />}
-                {currentSection === "gifts"    && <GiftsApp />}
-                {currentSection === "cake"     && <BirthdayCakeApp onFinale={triggerFinale} />}
-                {currentSection === "voice"    && <VoiceApp />}
-                {currentSection === "finale"   && <FinalScene />}
-              </motion.div>
-            </AnimatePresence>
+        /* Full-viewport flex column — content scrolls inside, navbar stays at bottom.
+           Avoids position:fixed issues on mobile (backdrop-filter / transform ancestors). */
+        <div className="fixed inset-0 flex flex-col overflow-hidden">
+          <main className="flex-1 overflow-y-auto overscroll-contain">
+            <div className="pt-4 pb-6 px-3 sm:px-6 max-w-7xl mx-auto w-full">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentSection}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  className="w-full"
+                >
+                  {currentSection === "home"     && <DashboardHome onNavigate={handleNavigate} />}
+                  {currentSection === "gallery"  && <GalleryApp />}
+                  {currentSection === "letter"   && <LetterApp />}
+                  {currentSection === "music"    && <MusicApp />}
+                  {currentSection === "memories" && <MemoriesApp />}
+                  {currentSection === "sky"      && <SkyApp />}
+                  {currentSection === "gifts"    && <GiftsApp />}
+                  {currentSection === "cake"     && <BirthdayCakeApp onFinale={triggerFinale} />}
+                  {currentSection === "voice"    && <VoiceApp />}
+                  {currentSection === "finale"   && <FinalScene />}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </main>
 
+          {/* Navbar is a plain flex sibling — never scrolls, always visible */}
           <Navbar
             currentSection={currentSection}
             onNavigate={handleNavigate}

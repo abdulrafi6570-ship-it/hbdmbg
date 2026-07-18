@@ -27,7 +27,7 @@ export function Navbar({
   const portraitSrc = content.portraitImage || `${import.meta.env.BASE_URL}images/portrait.png`;
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-50 glass-white border-t border-[#FFB6D9]/20 shadow-[0_-4px_24px_rgba(255,182,217,0.12)]">
+    <nav className="flex-shrink-0 glass-white border-t border-[#FFB6D9]/20 shadow-[0_-4px_24px_rgba(255,182,217,0.12)]">
       {/* Top strip: logo + avatar + controls */}
       <div className="flex items-center justify-between px-4 pt-2 pb-1">
         <button
